@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prueba TikTok Síguenos</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; background: #f5f5f5; }
+  .container { max-width: 1140px; margin: 0 auto; background: #fff; padding: 15px; }
+  .row { display: flex; }
+  .col { width: 33.333%; padding: 0 15px; box-sizing: border-box; }
+  .col-mid { height: 530px; display: flex; flex-direction: column; }
+  .placeholder { height: 530px; background: #e9ecef; border: 1px dashed #999; display: flex; align-items: center; justify-content: center; text-align: center; color: #555; }
+  .btn-linkedin { display: inline-block; background: #337ab7; color: #fff; padding: 6px 12px; border-radius: 4px; text-decoration: none; font-size: 14px; white-space: nowrap; }
+  .tiktok-wrap { flex: 1; min-height: 0; overflow: hidden; margin-top: 15px; }
+  #medidas { margin-top: 20px; padding: 12px; background: #fff3cd; border: 1px solid #ffc107; font-family: monospace; white-space: pre-wrap; }
+  @media (max-width: 991px) { .row { display: block; } .col { width: 100%; padding: 0; margin-bottom: 20px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>Síguenos — prueba de simetría (PR #28)</h2>
+  <style>
+  /* TikTok llena el alto disponible para que la columna central quede fija en 530 px como Facebook e Instagram. TikTok aplica max-height:390px en línea al iframe, por eso se anula también max-height y se da alto al blockquote, padre directo del iframe. */
+  .tiktok-embed { height: 100% !important; }
+  .tiktok-embed iframe { height: 100% !important; max-height: none !important; }
+  </style>
+  <div class="row">
+    <div class="col"><div class="placeholder">Facebook<br>530 px</div></div>
+    <div class="col col-mid">
+      <div style="text-align:center;">
+        <a href="https://www.linkedin.com/company/coparmexmetropolitano/" target="_blank" rel="noopener" class="btn-linkedin">COPARMEX Metropolitano en LinkedIn</a>
+      </div>
+      <div class="tiktok-wrap">
+        <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@coparmexmetro" data-unique-id="coparmexmetro" data-embed-from="oembed" data-embed-type="creator" style="max-width:780px; min-width:288px;">
+          <section>
+            <a target="_blank" href="https://www.tiktok.com/@coparmexmetro?refer=creator_embed">@coparmexmetro</a>
+          </section>
+        </blockquote>
+        <script async src="https://www.tiktok.com/embed.js"></script>
+      </div>
+    </div>
+    <div class="col"><div class="placeholder">Instagram<br>530 px</div></div>
+  </div>
+  <div id="medidas">Midiendo… (espera a que cargue TikTok)</div>
+</div>
+<script>
+  function medir() {
+    var out = [];
+    var fr = document.querySelector('.tiktok-embed iframe');
+    if (fr) {
+      out.push('iframe TikTok: alto=' + fr.offsetHeight + ' px, ancho=' + fr.offsetWidth + ' px');
+      out.push('iframe max-height computado=' + getComputedStyle(fr).maxHeight);
+      out.push('iframe height computado=' + getComputedStyle(fr).height);
+    } else {
+      out.push('iframe TikTok: AÚN NO EXISTE (el embed no ha cargado)');
+    }
+    var col = document.querySelector('.col-mid');
+    if (col) out.push('columna central: alto=' + col.offsetHeight + ' px');
+    var wrap = document.querySelector('.tiktok-wrap');
+    if (wrap) out.push('contenedor TikTok: alto=' + wrap.offsetHeight + ' px');
+    document.getElementById('medidas').textContent = out.join('\n');
+  }
+  setTimeout(medir, 4000);
+  setTimeout(medir, 8000);
+</script>
+</body>
+</html>
