@@ -16,6 +16,15 @@
   #medidas { margin-top: 20px; padding: 12px; background: #fff3cd; border: 1px solid #ffc107; font-family: monospace; white-space: pre-wrap; }
   @media (max-width: 991px) { .row { display: block; } .col { width: 100%; padding: 0; margin-bottom: 20px; } }
 </style>
+<style>
+  @page { size: landscape; margin: 10mm; }
+  @media print {
+    body { margin: 0; }
+    .container { max-width: none; }
+    .row { display: flex !important; }
+    .col { width: 33.333% !important; margin-bottom: 0 !important; }
+  }
+</style>
 </head>
 <body>
 <div class="container">
